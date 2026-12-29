@@ -1,0 +1,188 @@
+.portada {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.portada.abierta {
+  visibility: hidden;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Todo lo que cuelga de la persiana sube con ella. */
+.frente {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 4vw, 64px);
+  padding-bottom: clamp(44px, 9vh, 96px);
+  transform: translateY(calc(var(--sube, 0) * -105%));
+}
+
+.titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Caja de luz: el lado encendido cambia al abrir. */
+.letrero {
+  display: grid;
+  margin: 0;
+  border: 5px solid #17191d;
+  border-radius: 8px;
+  background: #17191d;
+  font: 400 clamp(22px, 2.6vw, 38px) / 1 var(--rotulo);
+  transform: rotate(-3deg);
+}
+
+.letrero span {
+  padding: 0.42em 0.7em 0.48em;
+  border-radius: 4px;
+  background: #24282f;
+  color: #4b515c;
+}
+
+.letrero span + span {
+  margin-top: 4px;
+}
+
+.letrero span:first-child {
+  background: #fff3d6;
+  color: #17191d;
+}
+
+[data-fase='abriendo'] .letrero span:first-child {
+  background: #24282f;
+  color: #4b515c;
+}
+
+[data-fase='abriendo'] .letrero span:last-child {
+  background: #ffc414;
+  color: #17191d;
+  animation: prender 0.45s steps(1);
+}
+
+@keyframes prender {
+  0%,
+  30%,
+  60% {
+    background: #24282f;
+  }
+  15%,
+  45% {
+    background: #ffc414;
+  }
+}
+
+button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 92px;
+  padding: 0 32px 0 150px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(#3a3f49, #22262d);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 7px 0 #0d0f13, 0 18px 30px #0009;
+  color: var(--hueso);
+  font: 600 20px/1.2 var(--texto);
+  text-align: left;
+  cursor: pointer;
+  perspective: 500px;
+}
+
+button:hover {
+  background: linear-gradient(#454b57, #282d35);
+}
+
+.ranura {
+  position: absolute;
+  left: 116px;
+  top: 18px;
+  width: 9px;
+  height: 56px;
+  border-radius: 5px;
+  background: #050608;
+  box-shadow: 1px 0 0 #ffffff59, -1px 0 0 #000;
+}
+
+.ficha {
+  position: absolute;
+  left: 26px;
+  top: 17px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#a86a00, #a86a00) 50% / 7px 24px no-repeat,
+    radial-gradient(circle, #ffd45c 0 56%, #c98a0c 57% 61%, #ffc414 62%);
+  box-shadow: inset 0 2px 1px #fff3b8, inset 0 -3px 2px #a86a00, 0 5px 10px #0008;
+  transition: transform 0.2s;
+}
+
+button:hover .ficha {
+  transform: translateX(8px) rotateY(24deg);
+}
+
+[data-fase='ficha'] .ficha,
+[data-fase='abriendo'] .ficha {
+  animation: meter 0.62s cubic-bezier(0.5, 0, 0.7, 1) forwards;
+}
+
+@keyframes meter {
+  0% {
+    transform: translateX(8px) rotateY(24deg);
+  }
+  45% {
+    transform: translate(30px, -14px) rotateY(60deg) scale(1.08);
+  }
+  75% {
+    transform: translateX(66px) rotateY(84deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(66px) rotateY(90deg);
+  }
+}
+
+/* Sin WebGL: persiana dibujada con CSS. */
+.sin-gl {
+  background: repeating-linear-gradient(#7d1a0c 0 3px, #e8391f 12px, #b52a15 44px);
+  transform: translateY(calc(var(--sube, 0) * -105%));
+}
+
+.sin-gl .titulo {
+  inset: 12vh 5vw auto;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  font: 400 clamp(36px, 8vw, 120px) / 1 var(--rotulo);
+}
+
+@media (max-width: 760px) {
+  .frente {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 36px;
+  }
+
+  button {
+    font-size: 18px;
+    padding-right: 24px;
+  }
+}

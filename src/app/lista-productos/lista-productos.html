@@ -1,0 +1,49 @@
+<header>
+  <h1>Ficha Extra</h1>
+
+  <nav aria-label="Categorías">
+    <button
+      type="button"
+      class="todo"
+      [attr.aria-pressed]="categoriaActiva === null"
+      (click)="elegir(null)"
+    >
+      <i></i>Todo
+    </button>
+    @for (categoria of categorias; track categoria) {
+      <button
+        type="button"
+        [attr.data-categoria]="categoria"
+        [attr.aria-pressed]="categoriaActiva === categoria"
+        (click)="elegir(categoria)"
+      >
+        <i></i>{{ categoria }}
+      </button>
+    }
+  </nav>
+
+  <ng-content />
+</header>
+
+<section class="repisa" aria-label="Productos">
+  @for (producto of productos; track producto.id) {
+    <app-tarjeta-producto
+      [class]="vitrinas[producto.id].forma"
+      [class.fuera]="estaApagado(producto.id)"
+      [attr.data-categoria]="vitrinas[producto.id].categoria"
+      [style.--orden]="$index"
+      [producto]="producto"
+      [vitrina]="vitrinas[producto.id]"
+      [apagado]="!abierta || estaApagado(producto.id)"
+      (comprar)="descontar($event)"
+    />
+  }
+</section>
+
+<footer>
+  <p class="aviso" role="status">{{ mensaje || 'Elige un producto y cómpralo.' }}</p>
+  <p class="cuenta">
+    {{ unidades }} {{ unidades === 1 ? 'compra' : 'compras' }}
+    <strong>${{ total | number: '1.2-2' }}</strong>
+  </p>
+</footer>

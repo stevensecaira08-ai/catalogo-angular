@@ -1,0 +1,28 @@
+<div class="cubo">
+  <div class="producto" [class.salta]="salta()" (animationend)="salta.set(false)">
+    <img
+      [src]="'productos/' + vitrina.imagen + '.webp'"
+      [alt]="producto.nombre"
+      [class.oculta]="girando()"
+    />
+    @if (girando()) {
+      <div
+        class="giro"
+        [style.background-image]="'url(productos/' + vitrina.imagen + '-giro.webp)'"
+      ></div>
+    }
+  </div>
+  <div class="luz"></div>
+  <div class="sombra"></div>
+
+  @if (producto.stock === 0) {
+    <p class="cartel">Agotado</p>
+  }
+</div>
+
+<div class="etiqueta">
+  <h2>{{ producto.nombre }}</h2>
+  <p class="precio">${{ producto.precio | number: '1.2-2' }}</p>
+  <p class="stock">Stock: {{ producto.stock }}</p>
+  <button type="button" [disabled]="producto.stock === 0" (click)="alComprar()">Comprar</button>
+</div>

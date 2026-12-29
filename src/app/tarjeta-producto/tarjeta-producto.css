@@ -1,0 +1,257 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #1f232a;
+  --forma: 640 / 600;
+}
+
+:host(.ancha) {
+  --forma: 960 / 560;
+}
+
+:host(.alta) {
+  --forma: 600 / 1000;
+}
+
+/* Cubo de repisa: los bordes son las paredes, el techo y el piso. */
+.cubo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-style: solid;
+  border-width: 22px 24px 84px;
+  border-color: color-mix(in srgb, var(--c), #000 46%) color-mix(in srgb, var(--c), #000 24%)
+    color-mix(in srgb, var(--c), #fff 10%) color-mix(in srgb, var(--c), #000 24%);
+  background: var(--c);
+}
+
+.luz,
+.sombra {
+  position: absolute;
+  inset: -22px -24px -84px;
+  pointer-events: none;
+}
+
+/* Tira de luz del techo y el haz que baña la pared del fondo. */
+.luz {
+  z-index: 0;
+  background:
+    linear-gradient(#fffaf0, #fffaf0) 50% 9px / 62% 5px no-repeat,
+    radial-gradient(75% 70% at 50% 4%, #fff6dcc9, #fff6dc3d 48%, #fff6dc00 100%);
+}
+
+.sombra {
+  z-index: 2;
+  background: #0b0d11;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.producto {
+  position: absolute;
+  z-index: 1;
+  inset: -8px -16px -70px;
+  container-type: size;
+}
+
+.producto img,
+.giro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.oculta {
+  visibility: hidden;
+}
+
+/* Hoja de 30 cuadros (6 por 5) que se recorre con la variable --f. */
+.giro {
+  --x: mod(var(--f), 6);
+  --y: round(down, var(--f) / 6, 1);
+  inset: auto auto 0 50%;
+  width: min(100cqw, 100cqh * var(--forma));
+  height: auto;
+  aspect-ratio: var(--forma);
+  transform: translateX(-50%);
+  background-size: 600% 500%;
+  background-position: calc(var(--x) * 20%) calc(var(--y) * 25%);
+  animation: girar 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes girar {
+  to {
+    --f: 29;
+  }
+}
+
+.salta {
+  animation: saltar 0.42s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes saltar {
+  35% {
+    transform: translateY(-34px) scale(0.98, 1.04);
+  }
+  80% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+}
+
+.cartel {
+  position: absolute;
+  z-index: 3;
+  top: 34%;
+  left: 50%;
+  margin: 0;
+  padding: 12px 20px 13px;
+  border-radius: 4px;
+  background: #fff;
+  color: #17191d;
+  font: 400 clamp(20px, 2vw, 28px) / 1 var(--rotulo);
+  transform: translate(-50%, 0) rotate(-5deg);
+}
+
+.etiqueta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 14px 16px 16px;
+}
+
+h2,
+.etiqueta p {
+  margin: 0;
+}
+
+h2 {
+  font: 600 18px/1.2 var(--texto);
+}
+
+.precio {
+  font: 400 20px/1 var(--rotulo);
+  text-align: right;
+}
+
+.stock {
+  color: #b9bec8;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--hueso);
+  box-shadow: 0 4px 0 #8f8b80;
+  color: #17191d;
+  font: 600 16px/1 var(--texto);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+button:hover {
+  background: #fff;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #8f8b80;
+}
+
+button:disabled {
+  background: #343942;
+  box-shadow: none;
+  color: #a4aab5;
+  cursor: not-allowed;
+}
+
+/* Luces: encendido con parpadeo, cubo agotado a oscuras. */
+:host(:not(.apagado)) .sombra {
+  animation: encender 0.5s calc(var(--orden) * 90ms) backwards;
+}
+
+:host(.agotado) .sombra {
+  opacity: 0.62;
+}
+
+:host(.apagado) .sombra {
+  opacity: 0.86;
+}
+
+:host(.apagado) .cartel {
+  opacity: 0.25;
+}
+
+:host .etiqueta {
+  transition: opacity 0.18s;
+}
+
+:host(.apagado) .etiqueta {
+  opacity: 0.35;
+}
+
+@keyframes encender {
+  0%,
+  18%,
+  30%,
+  48% {
+    opacity: 0.92;
+  }
+  22%,
+  26% {
+    opacity: 0.3;
+  }
+  54% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .cubo {
+    border-width: 16px 14px 48px;
+  }
+
+  .luz,
+  .sombra {
+    inset: -16px -14px -48px;
+  }
+
+  .producto {
+    inset: -4px -12px -40px;
+  }
+
+  .etiqueta {
+    padding: 12px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1100px) {
+  :host(:not(.ancha)) .etiqueta {
+    gap: 8px;
+    grid-template-columns: 1fr;
+  }
+
+  :host(:not(.ancha)) .precio {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giro,
+  .salta,
+  :host(:not(.apagado)) .sombra {
+    animation: none;
+  }
+}

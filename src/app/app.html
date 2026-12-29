@@ -1,0 +1,7 @@
+<main [class.cerrada]="!abierta()" [inert]="!abierta()">
+  <app-lista-productos [abierta]="abierta()">
+    <button type="button" class="cerrar" (click)="portada.cerrar()">Cerrar tienda</button>
+  </app-lista-productos>
+</main>
+
+<app-portada-tienda #portada (abierta)="abierta.set($event)" />

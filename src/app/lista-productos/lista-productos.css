@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  padding: 0 clamp(12px, 2.4vw, 40px);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 16px 0;
+  background: var(--noche);
+}
+
+h1 {
+  margin: 0;
+  font: 400 26px/1 var(--rotulo);
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  margin-inline: auto;
+}
+
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--hueso);
+  font: 500 16px/1 var(--texto);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Botón de máquina arcade: sobresale y se hunde al elegirlo. */
+nav i {
+  width: 24px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--c), #000 48%);
+  transform: translateY(-3px);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+nav .todo {
+  --c: var(--hueso);
+}
+
+nav button:hover {
+  background: #ffffff14;
+}
+
+nav button[aria-pressed='true'] {
+  background: #ffffff1f;
+}
+
+nav button[aria-pressed='true'] i {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--c), #000 48%);
+}
+
+.repisa {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(330px, 27vw, 460px);
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+
+.ancha {
+  grid-column: span 2;
+}
+
+.alta {
+  grid-row: span 2;
+}
+
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  background: var(--noche);
+}
+
+footer p {
+  margin: 0;
+}
+
+.cuenta {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuenta strong {
+  margin-left: 12px;
+}
+
+@media (max-width: 1180px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 8px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .repisa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 320px;
+    gap: 8px;
+  }
+
+  .fuera {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+.cerrada {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.cerrar {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #ffffff59;
+  border-radius: 6px;
+  background: none;
+  color: var(--hueso);
+  font: 500 16px/1 var(--texto);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cerrar:hover {
+  background: #ffffff14;
+}

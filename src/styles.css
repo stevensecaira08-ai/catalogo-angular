@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('/fuentes/dela-gothic-one.woff2') format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Onest';
+  src: url('/fuentes/onest.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Cuadro actual del giro de los productos. */
+@property --f {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --noche: #121418;
+  --hueso: #f1efe8;
+  --rotulo: 'Dela Gothic One', sans-serif;
+  --texto: 'Onest', sans-serif;
+  color-scheme: dark;
+}
+
+[data-categoria='Consolas'] {
+  --c: #2148e6;
+}
+[data-categoria='Juegos en disco'] {
+  --c: #e8391f;
+}
+[data-categoria='Arcade'] {
+  --c: #0b8f5e;
+}
+[data-categoria='Figuras'] {
+  --c: #ffc414;
+}
+[data-categoria='Accesorios'] {
+  --c: #f49bb6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--hueso);
+  font: 400 16px/1.4 var(--texto);
+}
+
+:focus-visible {
+  outline: 3px solid #ffc414;
+  outline-offset: 3px;
+}
