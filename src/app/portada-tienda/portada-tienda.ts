@@ -8,6 +8,7 @@ import {
   ViewChild,
   signal,
 } from '@angular/core';
+import { BotonMusica } from '../boton-musica/boton-musica';
 import { Persiana } from './persiana';
 
 const suave = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
@@ -15,7 +16,7 @@ const tramo = (t: number, desde: number, hasta: number) =>
   Math.min(1, Math.max(0, (t - desde) / (hasta - desde)));
 
 @Component({
-  imports: [],
+  imports: [BotonMusica],
   selector: 'app-portada-tienda',
   styleUrl: './portada-tienda.css',
   templateUrl: './portada-tienda.html',

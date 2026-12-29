@@ -1,10 +1,11 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
+import { BotonMusica } from '../boton-musica/boton-musica';
 import { Categoria, Producto, Vitrina } from '../producto';
 import { TarjetaProducto } from '../tarjeta-producto/tarjeta-producto';
 
 @Component({
-  imports: [TarjetaProducto, DecimalPipe],
+  imports: [TarjetaProducto, BotonMusica, DecimalPipe],
   selector: 'app-lista-productos',
   styleUrl: './lista-productos.css',
   templateUrl: './lista-productos.html',

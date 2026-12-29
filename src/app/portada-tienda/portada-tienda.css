@@ -16,6 +16,11 @@ canvas {
   height: 100%;
 }
 
+.musica {
+  margin-left: auto;
+  margin-bottom: 24px;
+}
+
 /* Todo lo que cuelga de la persiana sube con ella. */
 .frente {
   position: absolute;
@@ -178,7 +183,11 @@ button:hover .ficha {
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    gap: 36px;
+    gap: 24px;
+  }
+
+  .musica {
+    margin: 0;
   }
 
   button {

@@ -70,6 +70,11 @@ nav button[aria-pressed='true'] i {
   box-shadow: 0 1px 0 color-mix(in srgb, var(--c), #000 48%);
 }
 
+.acciones {
+  display: flex;
+  gap: 10px;
+}
+
 .repisa {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -127,6 +132,14 @@ footer p {
 }
 
 @media (max-width: 760px) {
+  header {
+    column-gap: 8px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
   .repisa {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 320px;

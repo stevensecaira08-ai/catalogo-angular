@@ -15,6 +15,7 @@ Luego abre `http://localhost:4200`.
 
 - `lista-productos` (padre): guarda el arreglo de ocho productos (`id`, `nombre`, `precio`, `stock`), lo recorre con `@for` y descuenta el stock.
 - `tarjeta-producto` (hijo): recibe cada producto con `@Input()`, muestra **Agotado** con `@if` cuando el stock es 0 y avisa la compra con `@Output()`.
+- `boton-musica`: enciende y apaga una melodía original de 8 bits creada con Web Audio.
 - `portada-tienda`: persiana de entrada que se abre con luz.
 
 ## Créditos

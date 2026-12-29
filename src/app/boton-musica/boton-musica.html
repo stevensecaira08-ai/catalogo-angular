@@ -1,0 +1,9 @@
+<button
+  type="button"
+  aria-label="Música"
+  [attr.aria-pressed]="musica.sonando()"
+  (click)="musica.alternar()"
+>
+  <span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="texto">Música</span>
+</button>
