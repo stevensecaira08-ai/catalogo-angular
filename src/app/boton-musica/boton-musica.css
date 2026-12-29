@@ -60,7 +60,7 @@ button[aria-pressed='true'] {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1600px) {
   :host(.compacto) .texto {
     display: none;
   }

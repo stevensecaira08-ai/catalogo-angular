@@ -1,4 +1,6 @@
 :host {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -125,13 +127,41 @@
   padding: 14px 16px 16px;
 }
 
-h2,
+h3,
 .etiqueta p {
   margin: 0;
 }
 
-h2 {
+h3 {
   font: 600 18px/1.2 var(--texto);
+}
+
+/* El nombre es el botón que abre el detalle y su zona cubre toda la tarjeta. */
+.ver {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ver::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.ver:focus-visible {
+  outline: 0;
+}
+
+.ver:focus-visible::after {
+  outline: 3px solid #ffc414;
+  outline-offset: -3px;
 }
 
 .precio {
@@ -144,7 +174,9 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-button {
+.agregar {
+  position: relative;
+  z-index: 5;
   min-height: 44px;
   padding: 0 20px;
   border: 0;
@@ -157,16 +189,16 @@ button {
   transition: transform 0.08s, box-shadow 0.08s;
 }
 
-button:hover {
+.agregar:hover {
   background: #fff;
 }
 
-button:active {
+.agregar:active {
   transform: translateY(4px);
   box-shadow: 0 0 0 #8f8b80;
 }
 
-button:disabled {
+.agregar:disabled {
   background: #343942;
   box-shadow: none;
   color: #a4aab5;
@@ -175,7 +207,7 @@ button:disabled {
 
 /* Luces: encendido con parpadeo, cubo agotado a oscuras. */
 :host(:not(.apagado)) .sombra {
-  animation: encender 0.5s calc(var(--orden) * 90ms) backwards;
+  animation: encender 0.5s calc(var(--orden) * 60ms) backwards;
 }
 
 :host(.agotado) .sombra {
@@ -184,18 +216,6 @@ button:disabled {
 
 :host(.apagado) .sombra {
   opacity: 0.86;
-}
-
-:host(.apagado) .cartel {
-  opacity: 0.25;
-}
-
-:host .etiqueta {
-  transition: opacity 0.18s;
-}
-
-:host(.apagado) .etiqueta {
-  opacity: 0.35;
 }
 
 @keyframes encender {
@@ -232,7 +252,7 @@ button:disabled {
     padding: 12px;
   }
 
-  h2 {
+  h3 {
     font-size: 16px;
   }
 }

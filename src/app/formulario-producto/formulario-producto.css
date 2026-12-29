@@ -1,0 +1,59 @@
+dialog {
+  width: min(520px, calc(100vw - 32px));
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 16px;
+  padding: 28px;
+}
+
+h2,
+.completo {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #6d7482;
+  border-radius: 6px;
+  background: #14161a;
+  color: var(--hueso);
+  font: 400 16px/1.4 var(--texto);
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid='true'] {
+  border-color: #ff9c8c;
+}
+
+small {
+  color: #ff9c8c;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  form {
+    padding: 20px;
+  }
+}

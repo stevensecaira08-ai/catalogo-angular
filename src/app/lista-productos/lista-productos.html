@@ -5,7 +5,7 @@
     <button
       type="button"
       class="todo"
-      [attr.aria-pressed]="categoriaActiva === null"
+      [attr.aria-pressed]="categoriaActiva() === null"
       (click)="elegir(null)"
     >
       <i></i>Todo
@@ -14,7 +14,7 @@
       <button
         type="button"
         [attr.data-categoria]="categoria"
-        [attr.aria-pressed]="categoriaActiva === categoria"
+        [attr.aria-pressed]="categoriaActiva() === categoria"
         (click)="elegir(categoria)"
       >
         <i></i>{{ categoria }}
@@ -24,29 +24,79 @@
 
   <div class="acciones">
     <app-boton-musica class="compacto" />
+    <button type="button" class="nuevo" (click)="abrir('formulario')">Registrar producto</button>
     <ng-content />
   </div>
 </header>
 
-<section class="repisa" aria-label="Productos">
-  @for (producto of productos; track producto.id) {
-    <app-tarjeta-producto
-      [class]="vitrinas[producto.id].forma"
-      [class.fuera]="estaApagado(producto.id)"
-      [attr.data-categoria]="vitrinas[producto.id].categoria"
-      [style.--orden]="$index"
-      [producto]="producto"
-      [vitrina]="vitrinas[producto.id]"
-      [apagado]="!abierta || estaApagado(producto.id)"
-      (comprar)="descontar($event)"
-    />
+@if (errorCarga()) {
+  <section class="sin-senal" [class.breve]="productos().length > 0" role="alert">
+    <h2>Sin conexión con la tienda</h2>
+    <p>{{ errorCarga() }}</p>
+    <button type="button" class="boton principal" [disabled]="cargando()" (click)="cargar()">
+      {{ cargando() ? 'Conectando…' : 'Reintentar' }}
+    </button>
+  </section>
+} @else if (cargando() && productos().length === 0) {
+  <p class="espera" role="status">Cargando productos…</p>
+} @else if (productos().length === 0) {
+  <p class="espera">La tabla de productos está vacía. Registra el primero.</p>
+}
+
+@for (seccion of secciones(); track seccion.categoria) {
+  @if (productos().length > 0) {
+    <section [attr.aria-label]="seccion.categoria">
+      <h2>{{ seccion.categoria }}</h2>
+      <div class="repisa">
+        @for (producto of seccion.productos; track producto.id_producto) {
+          <app-tarjeta-producto
+            [class]="forma(producto.imagen)"
+            [attr.data-categoria]="producto.categoria"
+            [attr.data-id]="producto.id_producto"
+            [style.--orden]="$index"
+            [producto]="producto"
+            [enCarrito]="carrito.cantidadDe(producto.id_producto)"
+            [apagado]="!abierta"
+            (agregar)="agregar($event)"
+            (ver)="abrir('detalle', $event)"
+          />
+        } @empty {
+          <p class="espera">No hay productos en esta categoría.</p>
+        }
+      </div>
+    </section>
   }
-</section>
+}
 
 <footer>
-  <p class="aviso" role="status">{{ mensaje || 'Elige un producto y cómpralo.' }}</p>
-  <p class="cuenta">
-    {{ unidades }} {{ unidades === 1 ? 'compra' : 'compras' }}
-    <strong>${{ total | number: '1.2-2' }}</strong>
-  </p>
+  <p class="aviso" role="status">{{ mensaje() || 'Presiona un producto para ver sus datos.' }}</p>
+  <button type="button" class="ver-carrito" (click)="abrir('carrito')">
+    Carrito ({{ carrito.unidades() }})
+    <strong>${{ carrito.total() | number: '1.2-2' }}</strong>
+  </button>
 </footer>
+
+@switch (panel()) {
+  @case ('detalle') {
+    <app-detalle-producto
+      [producto]="elegido()!"
+      [enCarrito]="carrito.cantidadDe(elegido()!.id_producto)"
+      [ocupado]="ocupado()"
+      [error]="errorPanel()"
+      (agregar)="agregar($event)"
+      (eliminar)="eliminar($event)"
+      (cerrar)="panel.set('ninguno')"
+    />
+  }
+  @case ('formulario') {
+    <app-formulario-producto
+      [ocupado]="ocupado()"
+      [error]="errorPanel()"
+      (registrar)="registrar($event)"
+      (cerrar)="panel.set('ninguno')"
+    />
+  }
+  @case ('carrito') {
+    <app-carrito (cerrar)="panel.set('ninguno')" />
+  }
+}

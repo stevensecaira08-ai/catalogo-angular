@@ -1,0 +1,146 @@
+/* Panel pegado a la derecha, de arriba a abajo. */
+dialog {
+  width: min(460px, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+}
+
+p,
+ul {
+  margin: 0;
+}
+
+.vacio {
+  margin-top: 20px;
+  color: #b9bec8;
+}
+
+ul {
+  flex: 1;
+  min-height: 0;
+  margin: 20px -24px 0;
+  padding: 0 24px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 0;
+}
+
+li + li {
+  border-top: 1px solid #343942;
+}
+
+img {
+  grid-row: span 2;
+  width: 84px;
+  height: 84px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--c);
+  object-fit: contain;
+}
+
+h3 {
+  margin: 0;
+  font: 600 17px/1.2 var(--texto);
+}
+
+.importe,
+.cantidad,
+.total {
+  font-variant-numeric: tabular-nums;
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+}
+
+.cantidad span {
+  min-width: 36px;
+  text-align: center;
+}
+
+.cantidad button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: #343942;
+  color: var(--hueso);
+  font: 600 20px/1 var(--texto);
+  cursor: pointer;
+}
+
+.cantidad button:hover:not(:disabled) {
+  background: #454b56;
+}
+
+.cantidad button:disabled {
+  color: #7d8491;
+  cursor: not-allowed;
+}
+
+.quitar {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: #ff9c8c;
+  font: 500 16px/1 var(--texto);
+  cursor: pointer;
+}
+
+.quitar:hover {
+  text-decoration: underline;
+}
+
+.cierre {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #343942;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.total strong {
+  font: 400 26px/1 var(--rotulo);
+}
+
+.whatsapp {
+  background: #25d366;
+  color: #0b2414;
+}
+
+.whatsapp:hover {
+  background: #4be383;
+}
+
+.nota {
+  color: #b9bec8;
+  font-size: 15px;
+}
+
+.vaciar {
+  background: none;
+}

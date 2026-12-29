@@ -1,0 +1,57 @@
+<dialog appVentana aria-labelledby="titulo-carrito" (close)="cerrar.emit()" #dialogo>
+  <div class="panel">
+    <button type="button" class="cerrar-ventana" aria-label="Cerrar" (click)="dialogo.close()"></button>
+    <h2 id="titulo-carrito">Tu carrito</h2>
+
+    @if (carrito.lineas().length === 0) {
+      <p class="vacio">Todavía no agregas nada. Presiona Agregar en cualquier producto de la repisa.</p>
+    } @else {
+      <ul>
+        @for (linea of carrito.lineas(); track linea.producto.id_producto) {
+          <li [attr.data-categoria]="linea.producto.categoria">
+            <img [src]="'productos/' + linea.producto.imagen + '.webp'" alt="" />
+            <h3>{{ linea.producto.nombre }}</h3>
+            <p class="importe">${{ linea.cantidad * linea.producto.precio | number: '1.2-2' }}</p>
+            <div class="cantidad">
+              <button
+                type="button"
+                [attr.aria-label]="'Quitar una unidad de ' + linea.producto.nombre"
+                (click)="carrito.cambiar(linea.producto, -1)"
+              >
+                −
+              </button>
+              <span>{{ linea.cantidad }}</span>
+              <button
+                type="button"
+                [attr.aria-label]="'Agregar una unidad de ' + linea.producto.nombre"
+                [disabled]="linea.cantidad >= linea.producto.stock"
+                (click)="carrito.cambiar(linea.producto, 1)"
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              class="quitar"
+              [attr.aria-label]="'Quitar ' + linea.producto.nombre + ' del carrito'"
+              (click)="carrito.cambiar(linea.producto, -linea.cantidad)"
+            >
+              Quitar
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="cierre">
+        <p class="total">
+          Total <strong>${{ carrito.total() | number: '1.2-2' }}</strong>
+        </p>
+        <a class="boton whatsapp" [href]="carrito.enlaceWhatsapp()" target="_blank" rel="noopener">
+          Pedir por WhatsApp
+        </a>
+        <p class="nota">Se abre WhatsApp con tu pedido escrito. Tú decides si lo envías.</p>
+        <button type="button" class="boton vaciar" (click)="carrito.vaciar()">Vaciar carrito</button>
+      </div>
+    }
+  </div>
+</dialog>

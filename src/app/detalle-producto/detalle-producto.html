@@ -1,0 +1,84 @@
+<dialog appVentana aria-labelledby="titulo-detalle" (close)="cerrar.emit()" #dialogo>
+  <article [attr.data-categoria]="producto.categoria">
+    <div class="escena" (pointermove)="arrastrar($event)">
+      <div
+        [class]="'giro ' + forma(producto.imagen)"
+        [style.--f]="redondo(cuadro())"
+        [style.background-image]="'url(productos/' + producto.imagen + '-giro.webp)'"
+      ></div>
+      <label>
+        Girar
+        <input
+          type="range"
+          min="0"
+          max="29"
+          [value]="redondo(cuadro())"
+          (input)="cuadro.set(+$any($event.target).value)"
+          (pointermove)="$event.stopPropagation()"
+        />
+      </label>
+    </div>
+
+    <div class="datos">
+      <button type="button" class="cerrar-ventana" aria-label="Cerrar" (click)="dialogo.close()"></button>
+      <h2 id="titulo-detalle">{{ producto.nombre }}</h2>
+      <p class="precio">${{ producto.precio | number: '1.2-2' }}</p>
+      @if (producto.descripcion) {
+        <p>{{ producto.descripcion }}</p>
+      }
+
+      <dl>
+        <dt>Categoría</dt>
+        <dd>{{ producto.categoria }}</dd>
+        @if (producto.marca) {
+          <dt>Marca</dt>
+          <dd>{{ producto.marca }}</dd>
+        }
+        @if (producto.incluye) {
+          <dt>Incluye</dt>
+          <dd>{{ producto.incluye }}</dd>
+        }
+        @if (producto.garantia_meses > 0) {
+          <dt>Garantía</dt>
+          <dd>{{ producto.garantia_meses }} meses</dd>
+        }
+        <dt>Stock</dt>
+        <dd>{{ producto.stock === 0 ? 'Agotado' : producto.stock }}</dd>
+        <dt>Código</dt>
+        <dd>{{ producto.id_producto }}</dd>
+      </dl>
+
+      <button
+        type="button"
+        class="boton principal"
+        [disabled]="enCarrito >= producto.stock"
+        (click)="agregar.emit(producto)"
+      >
+        @if (producto.stock === 0) {
+          Agotado
+        } @else if (enCarrito >= producto.stock) {
+          Ya tienes todo el stock
+        } @else {
+          Agregar al carrito{{ enCarrito > 0 ? ' (' + enCarrito + ')' : '' }}
+        }
+      </button>
+
+      @if (confirmando()) {
+        <div class="confirmar" role="group" aria-label="Confirmar eliminación">
+          <p>Se borrará de la base de datos y no se puede deshacer.</p>
+          <button type="button" class="boton peligro" [disabled]="ocupado" (click)="eliminar.emit(producto)">
+            {{ ocupado ? 'Eliminando…' : 'Sí, eliminar' }}
+          </button>
+          <button type="button" class="boton" [disabled]="ocupado" (click)="confirmando.set(false)">
+            Conservar
+          </button>
+        </div>
+      } @else {
+        <button type="button" class="boton borrar" (click)="confirmando.set(true)">Eliminar producto</button>
+      }
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+    </div>
+  </article>
+</dialog>

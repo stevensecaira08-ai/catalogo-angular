@@ -1,0 +1,148 @@
+dialog {
+  width: min(1000px, calc(100vw - 32px));
+}
+
+article {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.escena {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 560px;
+  padding: 40px 24px 84px;
+  background:
+    linear-gradient(#fffaf0, #fffaf0) 50% 14px / 62% 6px no-repeat,
+    radial-gradient(75% 70% at 50% 4%, #fff6dcc9, #fff6dc3d 48%, #fff6dc00 100%),
+    linear-gradient(var(--c) 74%, color-mix(in srgb, var(--c), #fff 12%) 74%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.escena:active {
+  cursor: grabbing;
+}
+
+/* La misma hoja de 30 cuadros (6 por 5) de la tarjeta. */
+.giro {
+  --x: mod(var(--f), 6);
+  --y: round(down, var(--f) / 6, 1);
+  width: min(100%, 430px);
+  aspect-ratio: 640 / 600;
+  background-size: 600% 500%;
+  background-position: calc(var(--x) * 20%) calc(var(--y) * 25%);
+}
+
+.giro.ancha {
+  aspect-ratio: 960 / 560;
+  width: 100%;
+}
+
+.giro.alta {
+  aspect-ratio: 600 / 1000;
+  width: min(100%, 270px);
+}
+
+.escena label {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #17191d;
+  transform: translateX(-50%);
+}
+
+.escena input {
+  width: 150px;
+  accent-color: var(--hueso);
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 28px;
+}
+
+.datos p {
+  margin: 0;
+}
+
+h2 {
+  padding-right: 48px;
+}
+
+.precio {
+  font: 400 26px/1 var(--rotulo);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 20px;
+  margin: 4px 0 auto;
+}
+
+dt {
+  color: #b9bec8;
+}
+
+dd {
+  margin: 0;
+}
+
+.borrar {
+  align-self: center;
+  background: none;
+  color: #ff9c8c;
+}
+
+.borrar:hover {
+  background: #ff9c8c1f;
+}
+
+.confirmar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.confirmar p {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  article {
+    grid-template-columns: 1fr;
+  }
+
+  .escena {
+    min-height: 0;
+    padding: 28px 24px 72px;
+  }
+
+  .giro.alta {
+    width: 170px;
+  }
+
+  .giro {
+    width: min(100%, 260px);
+  }
+
+  .datos {
+    padding: 20px;
+  }
+
+  .cerrar-ventana {
+    background: #17191d;
+  }
+}

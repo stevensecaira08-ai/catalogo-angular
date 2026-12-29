@@ -1,0 +1,74 @@
+<dialog appVentana aria-labelledby="titulo-formulario" (close)="cerrar.emit()" #dialogo>
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <button type="button" class="cerrar-ventana" aria-label="Cerrar" (click)="dialogo.close()"></button>
+    <h2 id="titulo-formulario">Registrar producto</h2>
+
+    <label class="completo">
+      Nombre
+      <input formControlName="nombre" autocomplete="off" [attr.aria-invalid]="falla('nombre')" />
+      @if (falla('nombre')) {
+        <small>Escribe el nombre, hasta 100 letras.</small>
+      }
+    </label>
+
+    <label class="completo">
+      Categoría
+      <select formControlName="categoria" [attr.aria-invalid]="falla('categoria')">
+        <option [ngValue]="null" disabled>Elige una</option>
+        @for (categoria of categorias; track categoria) {
+          <option [ngValue]="categoria">{{ categoria }}</option>
+        }
+      </select>
+      @if (falla('categoria')) {
+        <small>Elige una categoría.</small>
+      }
+    </label>
+
+    <label>
+      Precio en dólares
+      <input
+        type="number"
+        inputmode="decimal"
+        step="0.01"
+        min="0.01"
+        formControlName="precio"
+        [attr.aria-invalid]="falla('precio')"
+      />
+      @if (falla('precio')) {
+        <small>Mayor que 0, con dos decimales como máximo.</small>
+      }
+    </label>
+
+    <label>
+      Stock
+      <input
+        type="number"
+        inputmode="numeric"
+        step="1"
+        min="0"
+        formControlName="stock"
+        [attr.aria-invalid]="falla('stock')"
+      />
+      @if (falla('stock')) {
+        <small>Un número entero, desde 0.</small>
+      }
+    </label>
+
+    <label class="completo">
+      Marca (opcional)
+      <input formControlName="marca" autocomplete="off" maxlength="60" />
+    </label>
+
+    <label class="completo">
+      Descripción (opcional)
+      <textarea formControlName="descripcion" rows="3" maxlength="400"></textarea>
+    </label>
+
+    @if (error) {
+      <p class="error completo" role="alert">{{ error }}</p>
+    }
+    <button type="submit" class="boton principal completo" [disabled]="ocupado">
+      {{ ocupado ? 'Guardando…' : 'Guardar producto' }}
+    </button>
+  </form>
+</dialog>
